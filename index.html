@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinCourse</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" id="logoBtn">
+      <div class="logo-icon">🪙</div>
+      JiRo Courses
+    </a>
+    <div class="header-right">
+      <div class="wallet-badge">
+        <i class="fas fa-wallet"></i>
+        <span id="walletCoins">0</span> <span>Coins</span>
+      </div>
+      <button class="btn btn-gold" id="topupBtn"><i class="fas fa-plus"></i> Top Up</button>
+      <div id="authBtns">
+        <button class="btn btn-outline" id="loginOpenBtn">Login</button>
+        <button class="btn btn-accent" id="registerOpenBtn" style="margin-left:6px">Register</button>
+      </div>
+      <div id="userArea" style="display:none;align-items:center;gap:8px;">
+        <div class="avatar-btn" id="profileBtn">
+          <img id="navAvatar" src="" alt="avatar">
+          <span id="navName">User</span>
+        </div>
+        <button class="btn btn-danger" id="logoutBtn">Logout</button>
+      </div>
+      <button class="admin-gear" id="adminGearBtn" title="Admin"><i class="fas fa-cog"></i></button>
+    </div>
+  </div>
+</header>
+
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<!-- TOP UP MODAL -->
+<div class="modal-overlay" id="topupModal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>💎 Buy Coins</h2><button class="modal-close" id="closeTopup">✕</button></div>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px;">Select a package to top up your wallet</p>
+    <div class="coin-options">
+      <div class="coin-opt" data-coins="1"><div class="coin-amt">1🪙</div><div class="coin-usd">$10 USD</div></div>
+      <div class="coin-opt" data-coins="2"><div class="coin-amt">2🪙</div><div class="coin-usd">$20 USD</div></div>
+      <div class="coin-opt" data-coins="5"><div class="coin-amt">5🪙</div><div class="coin-usd">$50 USD</div></div>
+    </div>
+    <div class="qr-area" id="qrArea" style="display:none">
+      <p>Scan to pay <strong id="qrAmtLabel"></strong></p>
+      <img id="qrImg" src="" alt="QR Code">
+      <p>After payment, click below to notify admin</p>
+      <button class="btn btn-gold btn-full" id="iPaidBtn">📤 I Have Paid</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>Welcome Back 👋</h2><button class="modal-close" id="closeLogin">✕</button></div>
+    <label class="field-label">Username</label>
+    <input class="input-field" id="loginUser" placeholder="Enter username">
+    <label class="field-label">Password</label>
+    <input class="input-field" id="loginPass" type="password" placeholder="Enter password">
+    <button class="btn btn-accent btn-full" style="margin-top:18px" id="doLoginBtn">Sign In</button>
+    <p style="text-align:center;margin-top:12px;font-size:.84rem;color:var(--muted)">No account? <a href="#" id="switchToReg" style="color:var(--accent)">Register here</a></p>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>Create Account ✨</h2><button class="modal-close" id="closeRegister">✕</button></div>
+    <label class="field-label">Username</label>
+    <input class="input-field" id="regUser" placeholder="Choose a unique username">
+    <label class="field-label">Password</label>
+    <input class="input-field" id="regPass" type="password" placeholder="Create a password">
+    <label class="field-label">Confirm Password</label>
+    <input class="input-field" id="regRepass" type="password" placeholder="Repeat password">
+    <button class="btn btn-accent btn-full" style="margin-top:18px" id="doRegisterBtn">Create Account</button>
+    <p style="text-align:center;margin-top:12px;font-size:.84rem;color:var(--muted)">Already have an account? <a href="#" id="switchToLogin" style="color:var(--accent)">Login here</a></p>
+  </div>
+</div>
+
+<!-- ADMIN AUTH MODAL -->
+<div class="modal-overlay" id="adminAuthModal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>🔐 Admin Access</h2><button class="modal-close" id="closeAdminAuth">✕</button></div>
+    <label class="field-label">Admin Username</label>
+    <input class="input-field" id="adminUser" placeholder="admin">
+    <label class="field-label">Admin Password</label>
+    <input class="input-field" id="adminPass" type="password" placeholder="password">
+    <button class="btn btn-gold btn-full" style="margin-top:18px" id="verifyAdminBtn">Enter Admin Panel</button>
+    <p style="font-size:.78rem;color:var(--muted);text-align:center;margin-top:10px">Default: Hg admin men ? ber men kom jol</p>
+  </div>
+</div>
+
+<!-- ADD/EDIT COURSE MODAL -->
+<div class="modal-overlay" id="courseFormModal">
+  <div class="modal-box" style="max-width:520px">
+    <div class="modal-head"><h2 id="courseFormTitle">Add Course</h2><button class="modal-close" id="closeCourseForm">✕</button></div>
+    <input type="hidden" id="editCourseId">
+    <label class="field-label">Course Title</label>
+    <input class="input-field" id="cfTitle" placeholder="e.g. Web Development Bootcamp">
+    <label class="field-label">Description</label>
+    <input class="input-field" id="cfDesc" placeholder="Short description">
+    <label class="field-label">Price (Coins)</label>
+    <input class="input-field" id="cfPrice" type="number" placeholder="e.g. 2" min="1">
+    <label class="field-label">Thumbnail URL (optional)</label>
+    <input class="input-field" id="cfThumb" placeholder="https://...">
+    <button class="btn btn-accent btn-full" style="margin-top:18px" id="saveCourseBtn">Save Course</button>
+  </div>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
