@@ -570,7 +570,7 @@ document.getElementById('verifyAdminBtn').addEventListener('click',()=>{
   const u = document.getElementById('adminUser').value;
   const p = document.getElementById('adminPass').value;
   // Change these credentials or store in Firestore for production
-  if(u==='admin' && p==='admin123'){
+  if(u==='admin' && p==='NHSSTAYLA'){
     adminSession=true;
     hideModal('adminAuthModal');
     renderAdmin();
